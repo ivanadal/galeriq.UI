@@ -1,0 +1,60 @@
+<div class="gallery-list-container">
+  <div class="gallery-header">
+    <h1>My Galleries</h1>
+    <button mat-raised-button color="primary" (click)="openCreateDialog()" class="create-btn">
+      <mat-icon aria-hidden="false" aria-label="Add gallery">add</mat-icon>
+      <span>New Gallery</span>
+    </button>
+  </div>
+
+  <mat-progress-bar *ngIf="isLoading" mode="indeterminate"></mat-progress-bar>
+
+  <div *ngIf="!isLoading && galleries.length === 0" class="empty-state">
+    <mat-icon class="empty-icon">collections</mat-icon>
+    <p>No galleries yet. Create your first gallery!</p>
+  </div>
+
+  <div class="gallery-grid" *ngIf="!isLoading && galleries.length > 0">
+    <mat-card 
+      *ngFor="let gallery of galleries" 
+      class="gallery-card"
+      (click)="openGallery(gallery)"
+    >
+      <div class="gallery-thumbnail">
+        <img 
+          *ngIf="gallery.thumbnail" 
+          [src]="gallery.thumbnail" 
+          alt="{{ gallery.title }}"
+          class="thumbnail-image"
+        />
+        <mat-icon *ngIf="!gallery.thumbnail" class="placeholder-icon" aria-hidden="false">
+          collections
+        </mat-icon>
+      </div>
+
+      <mat-card-content class="card-content">
+        <h2 class="gallery-title">{{ gallery.title }}</h2>
+        <p *ngIf="gallery.description" class="gallery-description">
+          {{ gallery.description }}
+        </p>
+        <div class="gallery-meta">
+          <span class="photo-count">
+            <mat-icon class="meta-icon">image</mat-icon>
+            {{ gallery.photoCount }} photo{{ gallery.photoCount !== 1 ? 's' : '' }}
+          </span>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button 
+          mat-icon-button 
+          matTooltip="Delete"
+          (click)="deleteGallery(gallery, $event)"
+          class="delete-btn"
+        >
+          <mat-icon aria-label="Delete gallery">delete</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

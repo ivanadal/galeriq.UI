@@ -1,0 +1,105 @@
+<div class="gallery-detail-container">
+  <div *ngIf="isLoading" class="loading-state">
+    <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+  </div>
+
+  <div *ngIf="!isLoading && gallery" class="gallery-content">
+    <button mat-icon-button (click)="goBack()" class="back-btn" matTooltip="Back to galleries">
+      <mat-icon aria-label="Back">arrow_back</mat-icon>
+    </button>
+
+    <div class="gallery-header">
+      <div class="header-info">
+        <h1>{{ gallery?.title }}</h1>
+        <p *ngIf="gallery.description" class="description">
+          {{ gallery?.description }}
+        </p>
+      </div>
+      <div class="header-actions">
+        <input 
+          #fileInput 
+          type="file" 
+          accept="image/*" 
+          (change)="onFileSelected($event)"
+          style="display: none"
+        />
+        <button 
+          mat-raised-button 
+          color="primary"
+          (click)="fileInput.click()"
+          [disabled]="isUploadingPhoto"
+          class="upload-btn"
+        >
+          <mat-icon aria-hidden="false">add_a_photo</mat-icon>
+          <span>{{ isUploadingPhoto ? 'Uploading...' : 'Upload Photo' }}</span>
+        </button>
+      </div>
+    </div>
+
+    <mat-progress-bar 
+      *ngIf="isUploadingPhoto" 
+      mode="indeterminate"
+    ></mat-progress-bar>
+
+    <div *ngIf="photos.length === 0" class="empty-state">
+      <mat-icon class="empty-icon">photo_library</mat-icon>
+      <p>No photos yet. Upload your first photo!</p>
+    </div>
+
+    <div class="photos-grid" *ngIf="photos.length > 0">
+      <div 
+        *ngFor="let photo of photos" 
+        class="photo-card"
+        (click)="openPhoto(photo)"
+      >
+        <div class="photo-thumbnail">
+          <img [src]="photo.url" [alt]="photo.title" />
+          <div class="photo-overlay">
+            <mat-icon class="view-icon" aria-hidden="false">fullscreen</mat-icon>
+          </div>
+        </div>
+        <div class="photo-info">
+          <h3 class="photo-title">{{ photo.title }}</h3>
+          <p *ngIf="photo.description" class="photo-description">
+            {{ photo.description }}
+          </p>
+          <button 
+            mat-icon-button 
+            matTooltip="Delete"
+            (click)="deletePhoto(photo); $event.stopPropagation()"
+            class="delete-btn"
+            aria-label="Delete photo"
+          >
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="photo-viewer" *ngIf="selectedPhoto" (click)="closePhotoViewer()">
+    <div class="viewer-content" (click)="$event.stopPropagation()">
+      <button 
+        mat-icon-button 
+        class="close-btn"
+        (click)="closePhotoViewer()"
+        aria-label="Close"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+      <img [src]="selectedPhoto.url" [alt]="selectedPhoto.title" />
+      <div class="viewer-info">
+        <h2>{{ selectedPhoto.title }}</h2>
+        <p *ngIf="selectedPhoto.description">{{ selectedPhoto.description }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+      <img [src]="selectedPhoto?.url" [alt]="selectedPhoto?.title" />
+      <div class="viewer-info">
+        <h2>{{ selectedPhoto?.title }}</h2>
+        <p *ngIf="selectedPhoto.description">{{ selectedPhoto?.description }}</p>
+      </div>
+    </div>
+  </div>
+</div>

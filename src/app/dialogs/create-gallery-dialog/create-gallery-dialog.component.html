@@ -1,0 +1,64 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2 mat-dialog-title>Create New Gallery</h2>
+    <button mat-icon-button mat-dialog-close class="close-btn" aria-label="Close">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  <div class="title-gap" aria-hidden="true"></div>
+
+  <mat-dialog-content>
+    <form [formGroup]="form">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Gallery Title</mat-label>
+        <input 
+          matInput 
+          formControlName="title" 
+          placeholder="Enter a descriptive title"
+          autocomplete="off"
+        >
+        <mat-hint>Give your gallery a meaningful name</mat-hint>
+        <mat-error *ngIf="form.get('title')?.hasError('required')">
+          <mat-icon class="error-icon">error</mat-icon>
+          Title is required
+        </mat-error>
+        <mat-error *ngIf="form.get('title')?.hasError('minlength')">
+          <mat-icon class="error-icon">error</mat-icon>
+          Title must be at least 3 characters
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description (Optional)</mat-label>
+        <textarea 
+          matInput 
+          formControlName="description" 
+          placeholder="Add a brief description of your gallery"
+          rows="4"
+          autocomplete="off"
+        ></textarea>
+        <mat-hint>Help others understand what this gallery contains</mat-hint>
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-button (click)="onCancel()" class="cancel-btn">
+      Cancel
+    </button>
+    <button 
+      mat-raised-button 
+      color="primary" 
+      (click)="onSubmit()" 
+      [disabled]="!form.valid || isSubmitting"
+      class="submit-btn"
+    >
+      <mat-icon *ngIf="!isSubmitting" class="submit-icon">add_circle</mat-icon>
+      <span *ngIf="!isSubmitting">Create Gallery</span>
+      <span *ngIf="isSubmitting">
+        <mat-spinner diameter="20" class="btn-spinner"></mat-spinner>
+        Creating...
+      </span>
+    </button>
+  </mat-dialog-actions>
+</div>
